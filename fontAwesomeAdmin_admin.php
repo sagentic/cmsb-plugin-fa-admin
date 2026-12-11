@@ -80,7 +80,7 @@ function fontAwesomeAdmin_adminDashboard(): void
 	$content .= '<p class="form-control-static" style="padding-top:0;padding-bottom:0;margin-bottom:0;min-height:0">';
 	if (!empty($settings['kitUrl'])) {
 		$content .= '<code class="user-select-all">' . htmlencode($settings['kitUrl']) . '</code>';
-		$content .= '<button type="button" class="btn btn-link" style="padding:0;margin-left:8px;border:none;background:none" onclick="copyToClipboard(\'' . htmlencode($settings['kitUrl']) . '\')" aria-label="' . t('Copy kit URL to clipboard') . '"><i class="fa-duotone fa-solid fa-copy text-info" aria-hidden="true"></i></button>';
+		$content .= '<button type="button" class="btn btn-link btn-copy-icon" style="padding:0;margin-left:8px;border:none;background:none" onclick="copyToClipboard(\'' . htmlencode($settings['kitUrl']) . '\')" aria-label="' . t('Copy kit URL to clipboard') . '"><i class="fa-duotone fa-solid fa-copy text-info" aria-hidden="true"></i></button>';
 	} else {
 		$content .= '<span style="color:#6c757d">' . t('Not configured') . '</span>';
 	}

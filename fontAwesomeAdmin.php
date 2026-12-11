@@ -2,7 +2,7 @@
 /*
 Plugin Name: Font Awesome Admin
 Description: Use a custom Font Awesome kit instead of the default Font Awesome library. Configure your kit URL through the admin interface.
-Version: 1.0
+Version: 1.01
 CMS Version Required: 3.65
 Author: Sagentic Web Design
 Author URI: https://www.sagentic.com
@@ -14,7 +14,7 @@ if (inCLI()) {
 }
 
 // Plugin constants
-$GLOBALS['FONTAWESOMEADMIN_VERSION'] = '1.0';
+$GLOBALS['FONTAWESOMEADMIN_VERSION'] = '1.01';
 
 // Load helper functions
 require_once __DIR__ . '/fontAwesomeAdmin_functions.php';
@@ -54,7 +54,7 @@ if (defined('IS_CMS_ADMIN')) {
 	require_once __DIR__ . '/fontAwesomeAdmin_admin.php';
 
 	// Register admin menu pages
-	pluginAction_addHandlerAndLink(t('Font Awesome Admin'), 'fontAwesomeAdmin_adminDashboard', 'admins');
-	pluginAction_addHandler('fontAwesomeAdmin_adminSettings', 'admins');
-	pluginAction_addHandler('fontAwesomeAdmin_adminHelp', 'admins');
+	pluginAction_addHandlerAndLink(t('Font Awesome Admin'), 'fontAwesomeAdmin_adminDashboard', 'admins', 'allowGetWithParams'); // GET is read-only: shows the dashboard. Changes need a post with the CSRF token
+	pluginAction_addHandler('fontAwesomeAdmin_adminSettings', 'admins', 'allowGetWithParams'); // GET is read-only: shows the settings form. Changes need a post with the CSRF token
+	pluginAction_addHandler('fontAwesomeAdmin_adminHelp', 'admins', 'allowGetWithParams'); // GET is read-only: shows the help page. Changes need a post with the CSRF token
 }
