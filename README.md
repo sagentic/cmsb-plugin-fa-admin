@@ -15,7 +15,7 @@ Replace the default Font Awesome CSS library with your custom Font Awesome kit. 
 
 ## Requirements
 
-- CMS Builder v3.65 or higher
+- CMS Builder 3.84 or higher (CMS Builder 4.0 supported)
 - PHP 8.0 or higher
 - A Font Awesome account (free or Pro)
 
